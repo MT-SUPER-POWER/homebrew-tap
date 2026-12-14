@@ -1,6 +1,6 @@
 cask "claude-studio" do
-  version "2.5.2-beta.2"
-  sha256 "a867315bfc949edf90a3bb3909ed19b6e1da1b6d85b881f5e6f7be93de98f0af"
+  version "2.5.2-beta.3"
+  sha256 "e8123f4467de20e2ccfb309b73948de756dc1c304c441ce2afd3afe5434ba32b"
 
   url "https://github.com/MT-SUPER-POWER/agy-claude-studio/releases/download/v#{version}/Claude-Studio-v#{version}-macOS-Universal.dmg"
   name "Claude Studio Installer"
@@ -9,7 +9,17 @@ cask "claude-studio" do
 
   livecheck do
     url :url
-    strategy :github_latest
+    regex(/^v?(\d+(?:\.\d+)+(?:-[0-9A-Za-z.-]+)?)$/i)
+    strategy :github_releases do |json, regex|
+      json.filter_map do |release|
+        next if release["draft"]
+
+        match = release["tag_name"]&.match(regex)
+        next if match.blank?
+
+        match[1]
+      end
+    end
   end
 
   app "Claude Studio Installer.app"
