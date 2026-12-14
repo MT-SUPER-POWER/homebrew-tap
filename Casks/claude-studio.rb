@@ -9,18 +9,10 @@ cask "claude-studio" do
 
   livecheck do
     url :url
-    regex(/^v?(\d+(?:\.\d+)+(?:-[0-9A-Za-z.-]+)?)$/i)
-    strategy :github_releases do |json, regex|
-      json.filter_map do |release|
-        next if release["draft"]
-
-        match = release["tag_name"]&.match(regex)
-        next if match.blank?
-
-        match[1]
-      end
-    end
+    strategy :github_latest
   end
+
+  conflicts_with cask: "claude-studio@beta"
 
   app "Claude Studio Installer.app"
 
