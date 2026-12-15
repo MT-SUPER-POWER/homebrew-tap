@@ -1,6 +1,6 @@
 cask "claude-studio@beta" do
-  version "2.5.2-beta.4"
-  sha256 "d888a71e3544c19d8915ce047ca669b2e61bba736821d86e66d40719d181d7b4"
+  version "2.6.0-beta.1"
+  sha256 "0a70f86024320a3f613b1a9242858852ab3e000248317a24fe6e3877769efa6b"
 
   url "https://github.com/MT-SUPER-POWER/agy-claude-studio/releases/download/v#{version}/Claude-Studio-v#{version}-macOS-Universal.dmg"
   name "Claude Studio Installer (Beta)"
